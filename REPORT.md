@@ -122,14 +122,16 @@ These checks do not show whether the candidates are real.
 
 More analysis of this catalogue is unlikely to: only 4 plates are well placed for a geosynchronous test and 15 at 22,500 km. Useful steps are:
 
-1. **Inspect the original glass plates** at VASCO's candidate positions under a microscope. This is the most direct way to tell emulsion flaws and dust from
-   exposed images; our tests with red and blue scans could not.
+1. **Do not expect a microscope alone to settle it.** Hambly and Blair [6] inspected glass copies and judged nine candidates likely to be emulsion
+   artefacts. Yang and Villarroel [7] report that the same nine are visible on the original plate, sharper than stars, and conclude that the appearance of a single
+   point cannot separate a brief flash from a plate defect. A blind comparison of many candidates with known defects would still be informative.
 2. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
 
 ## Sources and licences
 
 1. Watters et al., arXiv:2601.21946. 2. Villarroel et al., arXiv:2602.15171. 3. Villarroel et al., arXiv:2609.05105.
 4. Hill, Zenodo 10.5281/zenodo.23549537 and github.com/donalhill/poss-transients. 5. Davis, Zenodo record 24840753 (preprint, not refereed).
+6. Hambly and Blair 2024, RASTI 3, 73, arXiv:2402.00497. 7. Yang and Villarroel 2026, arXiv:2608.26371 (preprint).
 Sources 1-3 and 5 were checked at the level of their abstracts or record descriptions; source 4 in its repository and page.
 
 Data: VASCO-ML catalogue (github.com/dca-doherty/VASCO-ML, MIT). Hill's plate-time tables (CC BY 4.0, credit Donal Hill). Palomar log from VizieR VI/25.

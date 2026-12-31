@@ -1,6 +1,6 @@
 # Proposal: our own source detection on the plate scans
 
-**Status: a proposal for approval. No new detection has been run on candidates.** Everything here is exploratory with respect to `prereg-v1`.
+**Status: stage A was approved, run and did not pass** (`docs/STAGE_A.md`). Stages B and C have not started. Everything here is exploratory with respect to `prereg-v1`.
 
 ## What it can achieve
 

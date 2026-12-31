@@ -99,7 +99,10 @@ This is not fully independent: both sources draw partly on the same log, and the
 - *Candidates look alike in and out of shadow.* Brightness, width and elongation do not differ significantly (p = 0.56, 0.20 and 0.10).
 - *Some candidates are unusually sharp.* On XE415 27% are narrower than the narrowest tenth of comparable sources. Both a brief flash and an emulsion flaw could cause this.
 
-These checks do not show whether the candidates are real. A proposal for a new source detection is in `docs/DETECTION_PLAN.md`.
+- *Our own detection did not give a cleaner list.* On six untouched plates it found 81-92% of artificial 17 mag point flashes on four plates and 29% and 76% on the two
+  crowded ones, but left 5 to 79 times more candidates than VASCO's list. It would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
+
+These checks do not show whether the candidates are real.
 
 ## Limitations
 
@@ -117,8 +120,8 @@ These checks do not show whether the candidates are real. A proposal for a new s
 
 More analysis of this catalogue is unlikely to: only 4 plates are well placed for a geosynchronous test and 15 at 22,500 km. Useful steps are:
 
-1. **Detect sources again** on the scans of about 25 plates and a larger set of untouched ones, blind to the shadow and with artificial flashes added, to lower the share of false candidates. That share is
-   what limits sensitivity.
+1. **Add a second view of each field,** such as the blue plate of the same survey or another scan of the red plate, to remove false candidates. A
+   first attempt with one red scan per field was not enough.
 2. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
 
 ## Sources and licences
@@ -133,4 +136,4 @@ Star positions and magnitudes: ESA Gaia DR3.
 
 Numbers come from `results/summary.json`, `altitude_scan.csv`, `leave_one_out.csv`, `robustness.csv`, `injections.csv`,
 `hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv`, `exploratory_centres.json`, `time_check.csv`, `time_check.json`,
-`scan_completeness.csv`, `scan_candidates.csv` and `scan_candidates.json`.
+`scan_completeness.csv`, `scan_candidates.csv`, `scan_candidates.json`, `stage_a_criteria.csv` and `stage_a_lists.csv`.

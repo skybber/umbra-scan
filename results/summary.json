@@ -1,0 +1,40 @@
+{
+  "mode": "unblinded",
+  "primary": {
+    "global_p_nominal": 0.048509514904850955,
+    "global_p": 0.06719328067193281,
+    "best_altitude_km": 7000.0,
+    "ratio_22500": 0.9779830574989319,
+    "p_22500": 0.8555014449855501,
+    "ratio_35793": 0.9824498891830444,
+    "p_35793": 0.2988770112298877
+  },
+  "checks": {
+    "global_p_below_0.01": false,
+    "survives_every_single_plate_removal": false,
+    "holds_with_vasco_times": false,
+    "stronger_than_every_false_shadow": false
+  },
+  "signal_of_interest": false,
+  "worst_leave_one_out": {
+    "plate": "XE303",
+    "global_p": 0.10338966103389662
+  },
+  "without_XE415": {
+    "plate": "XE415",
+    "candidates": 331.0,
+    "global_p_nominal": 0.04829758512074396,
+    "global_p": 0.0670932906709329,
+    "ratio_22500": 0.9720044136047363,
+    "ratio_35793": 1.029234766960144
+  },
+  "dispersion_D_K": [
+    2.9574053523005146,
+    0.04086645753592132
+  ],
+  "replicas": 100000,
+  "seed": 20261231,
+  "touched_plates": 161,
+  "donor_plates": 474,
+  "code_version": "a75e82f8e57764da8fcea559156ba68d61620a71"
+}

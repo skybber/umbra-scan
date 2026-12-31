@@ -101,6 +101,8 @@ This is not fully independent: both sources draw partly on the same log, and the
 
 - *Our own detection did not give a cleaner list.* On six untouched plates it found 81-92% of artificial 17 mag point flashes on four plates and 29% and 76% on the two
   crowded ones, but left 7 to 79 times more candidates than VASCO's list. It would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
+- *Blue plates of two fields did not solve this.* They were exposed minutes after the red ones. Removing sources also seen in blue still left 2,403 and 4,810 candidates, against
+  418 and 628 in VASCO's list. Only 1-3% of VASCO's candidates have a blue counterpart, which fits brief flashes and red-plate flaws equally well.
 
 These checks do not show whether the candidates are real.
 
@@ -120,8 +122,8 @@ These checks do not show whether the candidates are real.
 
 More analysis of this catalogue is unlikely to: only 4 plates are well placed for a geosynchronous test and 15 at 22,500 km. Useful steps are:
 
-1. **Add a second view of each field,** such as the blue plate of the same survey or another scan of the red plate, to remove false candidates. A
-   first attempt with one red scan per field was not enough.
+1. **Inspect the original glass plates** at VASCO's candidate positions under a microscope. This is the most direct way to tell emulsion flaws and dust from
+   exposed images; our tests with red and blue scans could not.
 2. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
 
 ## Sources and licences
@@ -131,9 +133,10 @@ More analysis of this catalogue is unlikely to: only 4 plates are well placed fo
 Sources 1-3 and 5 were checked at the level of their abstracts or record descriptions; source 4 in its repository and page.
 
 Data: VASCO-ML catalogue (github.com/dca-doherty/VASCO-ML, MIT). Hill's plate-time tables (CC BY 4.0, credit Donal Hill). Palomar log from VizieR VI/25.
-Commits and checksums are in `data/MANIFEST.csv`. Plate scans: Digitized Sky Survey, STScI (checksums in `data/scans_sha256.txt`).
+Commits and checksums are in `data/MANIFEST.csv`. Plate scans: Digitized Sky Survey, STScI (twelve red and two blue; checksums in `data/scans_sha256.txt`).
 Star positions and magnitudes: ESA Gaia DR3.
 
 Numbers come from `results/summary.json`, `altitude_scan.csv`, `leave_one_out.csv`, `robustness.csv`, `injections.csv`,
 `hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv`, `exploratory_centres.json`, `time_check.csv`, `time_check.json`,
-`scan_completeness.csv`, `scan_candidates.csv`, `scan_candidates.json`, `stage_a_criteria.csv` and `stage_a_lists.csv`.
+`scan_completeness.csv`, `scan_candidates.csv`, `scan_candidates.json`, `stage_a_criteria.csv`, `stage_a_lists.csv`,
+`blue_check.csv` and `blue_check.json`.

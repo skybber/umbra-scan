@@ -1,0 +1,40 @@
+{
+  "plates": {
+    "XE474": {
+      "blue_date": "1953-10-10T11:90:00 /Observation: Date",
+      "blue_exposure_min": 12.0,
+      "blue_emulsion": "103aO",
+      "red_date": "1953-10-10T11:07:00 /Observation: Date",
+      "arcsec_per_px": 1.0099824000000002,
+      "blue_detections": 98966,
+      "alignment_rms_arcsec": 0.6176699688993739,
+      "red_alignment_rms_arcsec": 0.8192592982563958
+    },
+    "XE487": {
+      "blue_date": "1955-12-11T11:80:00 /Observation: Date",
+      "blue_exposure_min": 8.0,
+      "blue_emulsion": "103aO",
+      "red_date": "1955-12-11T10:98:00 /Observation: Date",
+      "arcsec_per_px": 1.0099824000000002,
+      "blue_detections": 131049,
+      "alignment_rms_arcsec": 0.5808991874571854,
+      "red_alignment_rms_arcsec": 0.8103756795539641
+    }
+  },
+  "criterion": {
+    "XE474": {
+      "our_left": 2403,
+      "vasco_list": 418,
+      "our_noise": 140.4908063421471,
+      "vasco_noise": 72.0300863065798,
+      "passed": false
+    },
+    "XE487": {
+      "our_left": 4810,
+      "vasco_list": 628,
+      "our_noise": 210.5611550120295,
+      "vasco_noise": 91.237784570502,
+      "passed": false
+    }
+  }
+}

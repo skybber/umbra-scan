@@ -55,3 +55,27 @@ A single red scan is not enough to produce a cleaner list. What could help is a 
 Neither removes emulsion flaws, so an inspection of the original plates would still be needed for those.
 
 Files: `results/stage_a_criteria.csv`, `stage_a_completeness.csv`, `stage_a_lists.csv`.
+
+## Follow-up: the blue plates of XE474 and XE487
+
+**The blue plates do not rescue our list.** The method and criterion were committed before the blue scans were opened (`e1eeef7`). To go on, our list
+without blue counterparts had to be no longer and no noisier than VASCO's on both plates. It failed both conditions on both plates.
+
+Both blue exposures began on the same night, about 5 minutes after the red one ended, and lasted 12 and 8 minutes.
+
+| | XE474 | XE487 |
+|---|---|---|
+| Our list | 3,110 | 9,176 |
+| ... with a blue counterpart, chance matches removed | 22% | 47% |
+| ... left without one | 2,403 | 4,810 |
+| VASCO's list | 418 | 628 |
+| ... with a blue counterpart, chance matches removed | 1.4% | 2.6% |
+| Count noise, ours after the cut / VASCO's | 140 / 72 | 211 / 91 |
+| Gaia stars of similar red brightness seen in blue | 73% | 86% |
+
+- **Part of our list was real sky objects** missing from Gaia or not matched to it. The blue plate finds them.
+- **Most of the rest is unexplained.** The blue plate misses 14-27% of comparable stars, mostly red ones presumably, so some real objects remain too.
+- **VASCO's candidates almost never appear in blue.** This agrees with their being absent from the sky minutes later, but it is equally what dust and
+  emulsion flaws on the red plate would give. It does not show that they are flashes.
+
+Files: `results/blue_check.csv`, `results/blue_check.json`.

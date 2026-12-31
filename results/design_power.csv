@@ -1,0 +1,46 @@
+altitude_km,plates_used,n_plates,clustering,phi80_N50,phi80_N130,phi80_N300
+20000,XE415 only,1,as now,,,
+20000,XE415 only,1,half the clustering,,,
+20000,XE415 only,1,none (ideal),,,
+20000,usable plates,18,as now,0.578,0.461,0.411
+20000,usable plates,18,half the clustering,0.447,0.345,0.300
+20000,usable plates,18,none (ideal),0.258,0.160,0.105
+20000,all touched,27,as now,0.574,0.458,0.409
+20000,all touched,27,half the clustering,0.444,0.343,0.298
+20000,all touched,27,none (ideal),0.257,0.159,0.105
+22500,XE415 only,1,as now,,,
+22500,XE415 only,1,half the clustering,,,
+22500,XE415 only,1,none (ideal),,,
+22500,usable plates,15,as now,0.620,0.495,0.442
+22500,usable plates,15,half the clustering,0.480,0.370,0.322
+22500,usable plates,15,none (ideal),0.277,0.172,0.113
+22500,all touched,21,as now,0.616,0.491,0.439
+22500,all touched,21,half the clustering,0.477,0.368,0.320
+22500,all touched,21,none (ideal),0.275,0.171,0.112
+25000,XE415 only,1,as now,,,
+25000,XE415 only,1,half the clustering,,,
+25000,XE415 only,1,none (ideal),,,
+25000,usable plates,9,as now,0.705,0.562,0.502
+25000,usable plates,9,half the clustering,0.546,0.420,0.366
+25000,usable plates,9,none (ideal),0.315,0.195,0.129
+25000,all touched,21,as now,0.688,0.549,0.490
+25000,all touched,21,half the clustering,0.533,0.411,0.357
+25000,all touched,21,none (ideal),0.308,0.191,0.126
+30000,XE415 only,1,as now,,,
+30000,XE415 only,1,half the clustering,,,
+30000,XE415 only,1,none (ideal),,0.792,0.521
+30000,usable plates,7,as now,0.983,0.784,0.700
+30000,usable plates,7,half the clustering,0.761,0.586,0.510
+30000,usable plates,7,none (ideal),0.439,0.272,0.179
+30000,all touched,14,as now,0.955,0.762,0.680
+30000,all touched,14,half the clustering,0.740,0.570,0.496
+30000,all touched,14,none (ideal),0.427,0.265,0.174
+35793,XE415 only,1,as now,,,
+35793,XE415 only,1,half the clustering,,,0.913
+35793,XE415 only,1,none (ideal),0.785,0.487,0.321
+35793,usable plates,4,as now,0.920,0.734,0.655
+35793,usable plates,4,half the clustering,0.712,0.549,0.478
+35793,usable plates,4,none (ideal),0.411,0.255,0.168
+35793,all touched,8,as now,0.910,0.726,0.648
+35793,all touched,8,half the clustering,0.705,0.543,0.473
+35793,all touched,8,none (ideal),0.407,0.252,0.166

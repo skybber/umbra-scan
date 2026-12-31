@@ -15,27 +15,37 @@ from scipy.spatial import cKDTree
 from . import analysis as A, compare_hill as H, data, geometry as g
 
 TAP = "https://gea.esac.esa.int/tap-server/tap/async"
-CACHE, STARS = data.ROOT / "data" / "interim" / "gaia", data.ROOT / "data" / "interim" / "stars"
+CACHE, STARS = data.ROOT / "data" / "interim" / "gaia_full", data.ROOT / "data" / "interim" / "stars"
 BINS = [(12, 15), (15, 16), (16, 17), (17, 18), (18, 19), (19, 19.5)]
 MATCH_ARCSEC = 4.0
 
 
-def gaia(plate, ra, dec):
-    path = CACHE / f"{plate}.parquet"
-    if path.exists():
-        return pd.read_parquet(path)
-    q = ("SELECT ra, dec, pmra, pmdec, phot_g_mean_mag AS g, phot_rp_mean_mag AS rp FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 19.5 "
-         f"AND 1=CONTAINS(POINT(ra, dec), CIRCLE({ra:.4f}, {dec:.4f}, 4.4))")
-    body = urllib.parse.urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", PHASE="RUN", QUERY=q)).encode()
+def tap(q, name):
+    """Run one asynchronous Gaia query and return the table."""
+    body = urllib.parse.urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", PHASE="RUN", MAXREC=3_000_000, QUERY=q)).encode()
     job = urllib.request.urlopen(TAP, body, timeout=60).geturl()
-    for _ in range(110):
+    for _ in range(100):
         phase = urllib.request.urlopen(job + "/phase", timeout=60).read().decode()
         if phase in ("COMPLETED", "ERROR", "ABORTED"):
             break
-        time.sleep(3)
+        time.sleep(2)
     if phase != "COMPLETED":
-        raise RuntimeError(f"{plate}: Gaia job {phase}")
-    d = pd.read_csv(job + "/results/result")
+        raise RuntimeError(f"{name}: Gaia job {phase}")
+    return pd.read_csv(job + "/results/result")
+
+
+def gaia(plate, ra, dec):
+    """All Gaia stars brighter than G = 19.5 on a plate; the row count is checked
+    against a separate COUNT query, because the archive truncates silently."""
+    path = CACHE / f"{plate}.parquet"
+    if path.exists():
+        return pd.read_parquet(path)
+    where = (f"FROM gaiadr3.gaia_source WHERE phot_g_mean_mag < 19.5 AND "
+             f"1=CONTAINS(POINT(ra, dec), CIRCLE({ra:.4f}, {dec:.4f}, 4.4))")
+    n = int(tap("SELECT COUNT(*) AS n " + where, plate).n[0])
+    d = tap("SELECT ra, dec, pmra, pmdec, phot_g_mean_mag AS g, phot_rp_mean_mag AS rp " + where, plate)
+    if len(d) != n:
+        raise RuntimeError(f"{plate}: {len(d)} of {n} Gaia rows received")
     CACHE.mkdir(parents=True, exist_ok=True)
     d.to_parquet(path)
     return d
@@ -70,10 +80,14 @@ def main():
     xi, eta = A.cell_grid()
     ref = P.loc["XE415"]
     F = H.disc_fraction(g.sky_from_tangent(xi, eta, ref.ra_c, ref.dec_c), ref.mid_hill.to_datetime64(), ref.exp)
-    names = sorted(x.stem for x in STARS.glob("*.parquet"))
-    names = [n for n in names if P.ra_c[n] < 100]          # Taurus field: XE415 and neighbours
+    # the Gaia archive aborted the queries for these two star-rich fields
+    names = sorted(x.stem for x in STARS.glob("*.parquet") if x.stem not in ("XE395", "XE508"))
     with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda n: gaia(n, P.ra_c[n], P.dec_c[n]), names))
+        jobs = {n: ex.submit(gaia, n, P.ra_c[n], P.dec_c[n]) for n in names}
+    for n, j in jobs.items():
+        if j.exception():
+            print("left out:", n, j.exception())
+    names = [n for n in names if not jobs[n].exception()]
     rows = []
     for n in names:
         G, shift = matched(n, P.loc[n])

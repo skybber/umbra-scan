@@ -6,8 +6,8 @@ however: the test reliably detects flashes only if they make up roughly half or 
 depending on altitude, if all flashes share one altitude. Smaller flash populations are neither shown nor excluded: for them,
 **the data cannot decide**.
 
-**This is an analysis of VASCO's published catalogue, not of images.** No plate scan was downloaded or examined. The candidates are taken as VASCO
-selected them, so the result describes that catalogue and does not establish what the candidates are.
+**The main result is an analysis of VASCO's published catalogue, not of images.** The candidates are taken as VASCO selected them, so it describes that
+catalogue and does not establish what the candidates are. Twelve plate scans were examined afterwards, as an exploratory check only (see below).
 
 ## Background
 
@@ -89,6 +89,18 @@ Among plates where the two sources differ, the log favours Hill on XE176, XE274,
 On XE200, XE342 and XE400 the sources agree with each other but differ from the log's hour angle by about an hour. XE284, XE515 and XE574 could not be matched.
 This is not fully independent: both sources draw partly on the same log, and the log does not say on which side of the meridian the telescope pointed.
 
+**Plate scans.** We downloaded 12 scans: XE415, its seven neighbours, and four similar plates.
+
+- *Sensitivity on XE415 is nearly even.* Of Gaia stars at G = 17-18 the plate shows 96.2% in the shadowed area and 96.8% outside; at G = 18-19, 81.7% and 84.1%.
+  Only at G = 19-19.5 is there a clear difference, 17% against 23%. The same area on nine other plates gives in/out ratios of 0.55-1.12 there, against 0.73 on XE415.
+  XE395 and XE508 are not in this comparison, because the Gaia archive aborted our first queries for those star-rich fields.
+- *Candidates on XE415 do not visibly avoid the shadow.* Where the shadow lasted the whole exposure there are 93 candidates against 98 expected. Of the
+  untouched plates with at least 50 candidates, 32% show a shift at least as large with the same shadow shape.
+- *Candidates look alike in and out of shadow.* Brightness, width and elongation do not differ significantly (p = 0.56, 0.20 and 0.10).
+- *Some candidates are unusually sharp.* On XE415 27% are narrower than the narrowest tenth of comparable sources. Both a brief flash and an emulsion flaw could cause this.
+
+These checks do not show whether the candidates are real. A proposal for a new source detection is in `docs/DETECTION_PLAN.md`.
+
 ## Limitations
 
 - **Catalogue only.** Uneven detection by VASCO on a particular plate would look like a deficit here, and we could not tell the two apart.
@@ -97,7 +109,7 @@ This is not fully independent: both sources draw partly on the same log, and the
 - **Limits apply to one altitude at a time** and not to a mix of altitudes. They assume flashes are independent of each other.
 - **Blinding was partial.** Hill's result and the suggested altitude band were known beforehand.
 - **Same plates.** All the studies here use the same survey, so they are not independent of each other.
-- **Plate defects** and sensitivity variations within a plate were not examined.
+- **Plate defects** and sensitivity variations within a plate were examined only on 12 scans, not on the 161 plates the shadow touches.
 - **Not checked:** the statement that v2.0.0 corrected the times of 592 plates needs an older file we did not use. One catalogue row on plate
   XE340 has a right ascension of 10.36 instead of 310.36 degrees and falls outside the field.
 
@@ -105,10 +117,9 @@ This is not fully independent: both sources draw partly on the same log, and the
 
 More analysis of this catalogue is unlikely to: only 4 plates are well placed for a geosynchronous test and 15 at 22,500 km. Useful steps are:
 
-1. **Go back to the scans** of XE415, its neighbours and similar plates, to see whether gaps follow the shadow's curved edge or also affect faint stars.
-2. **Detect sources again,** blind to the shadow and with artificial flashes added, to lower the share of false candidates. That share is
+1. **Detect sources again** on the scans of about 25 plates and a larger set of untouched ones, blind to the shadow and with artificial flashes added, to lower the share of false candidates. That share is
    what limits sensitivity.
-3. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
+2. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
 
 ## Sources and licences
 
@@ -117,7 +128,9 @@ More analysis of this catalogue is unlikely to: only 4 plates are well placed fo
 Sources 1-3 and 5 were checked at the level of their abstracts or record descriptions; source 4 in its repository and page.
 
 Data: VASCO-ML catalogue (github.com/dca-doherty/VASCO-ML, MIT). Hill's plate-time tables (CC BY 4.0, credit Donal Hill). Palomar log from VizieR VI/25.
-Commits and checksums are in `data/MANIFEST.csv`.
+Commits and checksums are in `data/MANIFEST.csv`. Plate scans: Digitized Sky Survey, STScI (checksums in `data/scans_sha256.txt`).
+Star positions and magnitudes: ESA Gaia DR3.
 
 Numbers come from `results/summary.json`, `altitude_scan.csv`, `leave_one_out.csv`, `robustness.csv`, `injections.csv`,
-`hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv`, `exploratory_centres.json`, `time_check.csv` and `time_check.json`.
+`hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv`, `exploratory_centres.json`, `time_check.csv`, `time_check.json`,
+`scan_completeness.csv`, `scan_candidates.csv` and `scan_candidates.json`.

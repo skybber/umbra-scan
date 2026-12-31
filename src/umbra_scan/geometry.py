@@ -65,16 +65,20 @@ def sky_from_tangent(xi_deg, eta_deg, ra_c, dec_c):
     return v / np.linalg.norm(v, axis=-1, keepdims=True)
 
 
+def _depth(x, rho, dist):
+    """Shadow depth from distance along (x) and from (rho) the shadow axis."""
+    umbra = R_EARTH_KM - x * (R_SUN_KM - R_EARTH_KM) / dist
+    penumbra = R_EARTH_KM + x * (R_SUN_KM + R_EARTH_KM) / dist
+    depth = np.clip((penumbra - rho) / np.where(x > 0, penumbra - umbra, 1.0), 0.0, 1.0)
+    return np.where(x > 0, depth, 0.0)
+
+
 def shadow_depth(points_km, sun_km):
     """1 in the umbra, 0 in full sunlight, linear in between."""
     dist = np.linalg.norm(sun_km)
-    axis = -sun_km / dist
-    x = points_km @ axis
+    x = points_km @ (-sun_km / dist)
     rho = np.sqrt(np.maximum(np.einsum("...i,...i", points_km, points_km) - x * x, 0.0))
-    umbra = R_EARTH_KM - x * (R_SUN_KM - R_EARTH_KM) / dist
-    penumbra = R_EARTH_KM + x * (R_SUN_KM + R_EARTH_KM) / dist
-    depth = np.clip((penumbra - rho) / (penumbra - umbra), 0.0, 1.0)
-    return np.where(x > 0, depth, 0.0)
+    return _depth(x, rho, dist)
 
 
 def exposure_instants(mid, exp_min, n, endpoints=False):
@@ -82,6 +86,31 @@ def exposure_instants(mid, exp_min, n, endpoints=False):
     f = np.linspace(-0.5, 0.5, n) if endpoints else (np.arange(n) + 0.5) / n - 0.5
     ns = np.rint(f * exp_min * 60e9).astype("timedelta64[ns]")
     return np.datetime64(mid, "ns") + ns
+
+
+def _may_reach(u, site, sun_km, radii):
+    """Conservative test, per radius, whether any point could be in penumbra.
+
+    Uses the slant ranges at the directions' extreme elevations, so the bound
+    holds for any bundle narrower than a hemisphere.
+    """
+    c = u.mean(0)
+    c /= np.linalg.norm(c)
+    cos_w = np.clip((u @ c).min(), -1, 1)
+    b, cc = u @ site, site @ site
+    smax = -b.min() + np.sqrt(b.min() ** 2 - cc + radii ** 2)
+    smin = -b.max() + np.sqrt(b.max() ** 2 - cc + radii ** 2)
+    bc = c @ site
+    sc = -bc + np.sqrt(bc * bc - cc + radii ** 2)
+    # farthest any point can be from the central point
+    reach = np.maximum(smax - sc, sc - smin) + smax * np.sqrt(2 * (1 - cos_w))
+    dist = np.linalg.norm(sun_km)
+    axis = -sun_km / dist
+    pts = site + sc[:, None] * c
+    x = pts @ axis
+    rho = np.sqrt(np.maximum((pts * pts).sum(1) - x * x, 0))
+    pen = R_EARTH_KM + (x + reach) * (R_SUN_KM + R_EARTH_KM) / dist
+    return (x + reach > 0) & (rho - reach <= pen)
 
 
 def shadow_fraction(u, mid, exp_min, altitudes_km, n_instants=45, endpoints=False,
@@ -102,9 +131,25 @@ def shadow_fraction(u, mid, exp_min, altitudes_km, n_instants=45, endpoints=Fals
     for site, sun in zip(sites, suns):
         b = u @ site
         c = site @ site
-        for i, r in enumerate(radii):
-            s = -b + np.sqrt(b * b - c + r * r)
-            out[i] += shadow_depth(site + s[:, None] * u, sun)
+        # Skip altitudes whose shadow cannot reach any direction. For the rest,
+        # points site + s u lie on a sphere of radius r, so only their distance
+        # x along the shadow axis is needed: rho^2 = r^2 - x^2.
+        near = np.flatnonzero(_may_reach(u, site, sun, radii))
+        if not len(near):
+            continue
+        dist = np.linalg.norm(sun)
+        axis = -sun / dist
+        disc, ua, xs = b * b - c, u @ axis, site @ axis
+        ku, kp = (R_SUN_KM - R_EARTH_KM) / dist, (R_SUN_KM + R_EARTH_KM) / dist
+        for i in near:                      # small arrays stay in the CPU cache
+            r2 = radii[i] ** 2
+            x = xs + (np.sqrt(disc + r2) - b) * ua
+            if x.max() <= 0:
+                continue
+            rho = np.sqrt(np.maximum(r2 - x * x, 0.0))
+            pos = np.maximum(x, 0.0)
+            depth = (R_EARTH_KM + pos * kp - rho) / np.maximum(pos * (ku + kp), 1e-9)
+            out[i] += np.minimum(np.maximum(depth, 0.0), 1.0) * (x > 0)
     return out / n_instants
 
 

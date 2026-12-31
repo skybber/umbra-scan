@@ -1,0 +1,12 @@
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe415_08l2_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe414_08l1_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe416_08l3_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe475_08rv_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe358_070s_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe359_06z2_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe476_08rw_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe474_08ru_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe508_08zn_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe395_072v_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe477_08rx_00_00.fits
+https://archive.stsci.edu/missions/dss/FitsArchive/Palomar_Observatory/XEsurvey/xe487_08wk_00_00.fits

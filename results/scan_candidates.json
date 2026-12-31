@@ -1,0 +1,104 @@
+{
+  "label": "exploratory",
+  "p_snr_in_vs_out": 0.561718761920929,
+  "p_width_in_vs_out": 0.2040598143656549,
+  "p_elongation_in_vs_out": 0.10313986943287234,
+  "by_shadow_share": [
+    {
+      "share": "0",
+      "observed": 130,
+      "expected": 130.3
+    },
+    {
+      "share": "0-0.1",
+      "observed": 29,
+      "expected": 21.1
+    },
+    {
+      "share": "0.1-0.5",
+      "observed": 37,
+      "expected": 29.0
+    },
+    {
+      "share": "0.5-0.9",
+      "observed": 22,
+      "expected": 30.5
+    },
+    {
+      "share": "0.9-1",
+      "observed": 20,
+      "expected": 22.1
+    },
+    {
+      "share": "1",
+      "observed": 93,
+      "expected": 97.9
+    }
+  ],
+  "templates": {
+    "shadow": {
+      "shift": -0.077,
+      "share_of_donors_lower": 0.324
+    },
+    "straight edge, same side": {
+      "shift": -0.056,
+      "share_of_donors_lower": 0.378
+    },
+    "east-west gradient": {
+      "shift": 0.025,
+      "share_of_donors_lower": 0.564
+    },
+    "north-south gradient": {
+      "shift": -0.08,
+      "share_of_donors_lower": 0.356
+    },
+    "half plate, direction 0": {
+      "shift": -0.056,
+      "share_of_donors_lower": 0.378
+    },
+    "half plate, direction 30": {
+      "shift": -0.102,
+      "share_of_donors_lower": 0.261
+    },
+    "half plate, direction 60": {
+      "shift": -0.109,
+      "share_of_donors_lower": 0.255
+    },
+    "half plate, direction 90": {
+      "shift": -0.133,
+      "share_of_donors_lower": 0.253
+    },
+    "half plate, direction 120": {
+      "shift": -0.089,
+      "share_of_donors_lower": 0.327
+    },
+    "half plate, direction 150": {
+      "shift": -0.089,
+      "share_of_donors_lower": 0.306
+    },
+    "half plate, direction 180": {
+      "shift": 0.056,
+      "share_of_donors_lower": 0.622
+    },
+    "half plate, direction 210": {
+      "shift": 0.102,
+      "share_of_donors_lower": 0.739
+    },
+    "half plate, direction 240": {
+      "shift": 0.109,
+      "share_of_donors_lower": 0.745
+    },
+    "half plate, direction 270": {
+      "shift": 0.133,
+      "share_of_donors_lower": 0.747
+    },
+    "half plate, direction 300": {
+      "shift": 0.089,
+      "share_of_donors_lower": 0.673
+    },
+    "half plate, direction 330": {
+      "shift": 0.089,
+      "share_of_donors_lower": 0.694
+    }
+  }
+}

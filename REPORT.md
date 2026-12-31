@@ -6,6 +6,9 @@ however: the test reliably detects flashes only if they make up roughly half or 
 depending on altitude, if all flashes share one altitude. Smaller flash populations are neither shown nor excluded: for them,
 **the data cannot decide**.
 
+**This is an analysis of VASCO's published catalogue, not of images.** No plate scan was downloaded or examined. The candidates are taken as VASCO
+selected them, so the result describes that catalogue and does not establish what the candidates are.
+
 ## Background
 
 Villarroel and colleagues report a strong shadow deficit. Watters et al. [1] dispute it, and Villarroel et al. reply [2]. A modelling paper puts the
@@ -73,15 +76,22 @@ Two choices account for most of the gap: **ML weights** and **plate centres**. H
 They differ by a median 0.22 degrees, and by about 0.4 on XE415. This moves both the 6 x 6 degree field and the
 expected density. Without ML weights, his method gives 0.885. Both analyses reach the same verdict: no significant deficit.
 
-## Exploratory check (not preregistered)
+## Exploratory checks (not preregistered)
 
-Because centres mattered, we repeated our whole analysis with the control-point centres. The global p falls to 0.013, again at 7,000 km;
+**Plate centres.** Because centres mattered, we repeated our whole analysis with the control-point centres. The global p falls to 0.013, again at 7,000 km;
 at 22,500 km the local p is 0.76. This still misses the 0.01 threshold and does not change the conclusion, but it shows that the
 result near 7,000 km depends on a detail we did not anticipate. The calibration table used was built with header centres. Header centres keep more
 candidates in the field (105,911 against 100,619), which suggests they fit the plates better, but does not prove it.
 
+**Plate times.** We compared the corrected times with the telescope's hour angle in Palomar's log, which depends on date, clock time and
+pointing. Of 627 plates matched to the log, VASCO's v2.0.0 times agree within 5 minutes on 612 and Hill's on 615, with median differences of 0.1 minutes or less.
+Among plates where the two sources differ, the log favours Hill on XE176, XE274, XE484 and XE587, and VASCO on XE217; XE313 is unclear.
+On XE200, XE342 and XE400 the sources agree with each other but differ from the log's hour angle by about an hour. XE284, XE515 and XE574 could not be matched.
+This is not fully independent: both sources draw partly on the same log, and the log does not say on which side of the meridian the telescope pointed.
+
 ## Limitations
 
+- **Catalogue only.** Uneven detection by VASCO on a particular plate would look like a deficit here, and we could not tell the two apart.
 - **Low sensitivity.** The decision rule detects 50% flashes 79-90% of the time up to 22,500 km, but only 16% of the time at 35,793 km. At 30% flashes it
   succeeds at most 1 time in 10. For flashes spread over 20,000-35,000 km it detects even 70% only 62% of the time.
 - **Limits apply to one altitude at a time** and not to a mix of altitudes. They assume flashes are independent of each other.
@@ -110,4 +120,4 @@ Data: VASCO-ML catalogue (github.com/dca-doherty/VASCO-ML, MIT). Hill's plate-ti
 Commits and checksums are in `data/MANIFEST.csv`.
 
 Numbers come from `results/summary.json`, `altitude_scan.csv`, `leave_one_out.csv`, `robustness.csv`, `injections.csv`,
-`hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv` and `exploratory_centres.json`.
+`hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv`, `exploratory_centres.json`, `time_check.csv` and `time_check.json`.

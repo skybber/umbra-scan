@@ -21,6 +21,7 @@ uv run python -m umbra_scan.figures
 uv run python -m umbra_scan.run --unblind     # full preregistered analysis (about 3 min); omit --unblind for a dry run
 uv run python -m umbra_scan.compare_hill      # reproduce Hill's ratio
 uv run python -m umbra_scan.exploratory       # post-unblinding check of plate centres
+uv run python -m umbra_scan.check_times       # post-unblinding check of plate times against Palomar's log
 uv run pytest -n 6                            # tests
 ```
 

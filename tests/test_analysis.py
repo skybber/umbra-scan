@@ -123,3 +123,13 @@ def test_hill_headline_is_reproduced():
     assert r["reproduced"]["expected"] == pytest.approx(86.83, abs=.5)
     p = pd.read_csv(data.ROOT / "results" / "hill_per_plate.csv")
     assert (p.n == p.hill_n).all() and len(p) == 6
+
+
+def test_hour_angle_is_zero_on_the_meridian():
+    from umbra_scan.check_times import hour_angle
+    t = np.array(["1953-04-16T05:41:35"], "datetime64[ns]")
+    o = g.site_position(t)[0]                  # the zenith, in J2000 axes
+    ra, dec = np.degrees(np.arctan2(o[1], o[0])), np.degrees(np.arcsin(o[2] / np.linalg.norm(o)))
+    assert abs(hour_angle(t, np.array([ra]), np.array([dec]))[0]) < 0.002
+    later = hour_angle(t + np.timedelta64(60, "m"), np.array([ra]), np.array([dec]))[0]
+    assert later == pytest.approx(1.0027, abs=0.002)

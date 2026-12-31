@@ -1,5 +1,7 @@
 # External review: objections and checks
 
+The reviewer's own script and results are kept unchanged in `review/`.
+
 An independent AI review recomputed geometry and counts from the raw data and agreed closely with ours (for example 7,279.8 against 7,280.1 observed at 11,000 km).
 Its p-values differ because its test differs. Every objection was checked by running code (`src/umbra_scan/review_checks.py`). All of this is exploratory.
 

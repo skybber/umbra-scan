@@ -31,3 +31,4 @@ uv run pytest -n 6                            # tests
 - `src/umbra_scan/geometry.py`: topocentric shadow. `altitude_km` is above the surface, `radius_km` from the centre.
 - `data/raw/`: pinned downloads, not committed; checksums are in `data/MANIFEST.csv`.
 - `src/umbra_scan/analysis.py`: statistic, null replicas, blinding guard. `sensitivity.py`: controls. `run.py`: final analysis.
+- `review/`: independent check written by an external AI reviewer, kept unchanged; our answers are in `docs/REVIEW.md`.

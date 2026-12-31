@@ -43,7 +43,8 @@ The untouched plates were split in half 40 times. One half supplied pseudo-data,
 
 The global p-value is not uniform as it stands, so it is mapped to the false-alarm rate measured here, and never made smaller. A calibrated
 p of 0.01 corresponds to a nominal value of about 0.004-0.005. Two limits: the same 474 plates are reused in every split, so the
-1% point is itself uncertain; and half-size donor pools are noisier than the full pool, which probably makes the mapping conservative.
+1% point is itself uncertain; and it was measured with half-size donor pools. A later check with 70% and 85% pools moved the main p from 0.070 to 0.074 and 0.083,
+so the earlier claim here that the mapping is probably conservative was wrong (`docs/REVIEW.md`).
 
 ## False shadows
 

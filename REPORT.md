@@ -78,10 +78,13 @@ expected density. Without ML weights, his method gives 0.885. Both analyses reac
 
 ## Exploratory checks (not preregistered)
 
-**Plate centres.** Because centres mattered, we repeated our whole analysis with the control-point centres. The global p falls to 0.013, again at 7,000 km;
-at 22,500 km the local p is 0.76. This still misses the 0.01 threshold and does not change the conclusion, but it shows that the
-result near 7,000 km depends on a detail we did not anticipate. The calibration table used was built with header centres. Header centres keep more
-candidates in the field (105,911 against 100,619), which suggests they fit the plates better, but does not prove it.
+**Plate centres.** Because centres mattered, we repeated our whole analysis with the control-point centres. The nominal global p falls from 0.049 to 0.008, again at
+7,000 km; at 22,500 km the local p is 0.76. Calibrated with tables built for these centres it is 0.019-0.029. (An earlier version of this report gave 0.013, which
+wrongly used the header-centre calibration.) This misses the 0.01 threshold, but it is clearly lower than our main result, and we cannot say which centres are
+better. Header centres keep more candidates in the field (105,911 against 100,619).
+
+**Other choices.** After an external review we varied centres, the clip on each plate's score and the number of comparison plates. Over nine combinations the calibrated
+global p ranges from 0.02 to 0.09, always with the strongest dip at 6,500-7,000 km. None reaches 0.01 (`results/review_variants.csv`, `docs/REVIEW.md`).
 
 **Plate times.** We compared the corrected times with the telescope's hour angle in Palomar's log, which depends on date, clock time and
 pointing. Of 627 plates matched to the log, VASCO's v2.0.0 times agree within 5 minutes on 612 and Hill's on 615, with median differences of 0.1 minutes or less.
@@ -91,7 +94,7 @@ This is not fully independent: both sources draw partly on the same log, and the
 
 **Plate scans.** We downloaded 12 scans: XE415, its seven neighbours, and four similar plates.
 
-- *Sensitivity on XE415 is nearly even.* Of Gaia stars at G = 17-18 the plate shows 96.2% in the shadowed area and 96.8% outside; at G = 18-19, 81.7% and 84.1%.
+- *XE415 records ordinary stars almost equally well in and out of the shadowed area.* This does not test VASCO's candidate selection. Of Gaia stars at G = 17-18 the plate shows 96.2% in the shadowed area and 96.8% outside; at G = 18-19, 81.7% and 84.1%.
   Only at G = 19-19.5 is there a clear difference, 17% against 23%. The same area on nine other plates gives in/out ratios of 0.55-1.12 there, against 0.73 on XE415.
   XE395 and XE508 are not in this comparison, because the Gaia archive aborted our first queries for those star-rich fields.
 - *Candidates on XE415 do not visibly avoid the shadow.* Where the shadow lasted the whole exposure there are 93 candidates against 98 expected. Of the
@@ -100,7 +103,7 @@ This is not fully independent: both sources draw partly on the same log, and the
 - *Some candidates are unusually sharp.* On XE415 27% are narrower than the narrowest tenth of comparable sources. Both a brief flash and an emulsion flaw could cause this.
 
 - *Our own detection did not give a cleaner list.* On six untouched plates it found 81-92% of artificial 17 mag point flashes on four plates and 29% and 76% on the two
-  crowded ones, but left 7 to 79 times more candidates than VASCO's list. It would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
+  crowded ones, but left 7 to 79 times more candidates than VASCO's list. A simple count-noise estimate suggests it would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
 - *Blue plates of two fields did not solve this.* They were exposed minutes after the red ones. Removing sources also seen in blue still left 2,403 and 4,810 candidates, against
   418 and 628 in VASCO's list. Only 1-3% of VASCO's candidates have a blue counterpart, which fits brief flashes and red-plate flaws equally well.
 
@@ -111,6 +114,8 @@ These checks do not show whether the candidates are real.
 - **Catalogue only.** Uneven detection by VASCO on a particular plate would look like a deficit here, and we could not tell the two apart.
 - **Low sensitivity.** The decision rule detects 50% flashes 79-90% of the time up to 22,500 km, but only 16% of the time at 35,793 km. At 30% flashes it
   succeeds at most 1 time in 10. For flashes spread over 20,000-35,000 km it detects even 70% only 62% of the time.
+- **Limits depend on the model.** In simulations at four altitudes with flashes added one by one they covered the true fraction in 94-100% of trials
+  (`results/review_coverage.csv`), but only for flashes that follow the assumed spatial pattern.
 - **Limits apply to one altitude at a time** and not to a mix of altitudes. They assume flashes are independent of each other.
 - **Blinding was partial.** Hill's result and the suggested altitude band were known beforehand.
 - **Same plates.** All the studies here use the same survey, so they are not independent of each other.

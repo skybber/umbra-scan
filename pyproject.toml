@@ -1,0 +1,22 @@
+[project]
+name = "umbra-scan"
+version = "0.1.0"
+description = "Does the Earth-shadow deficit of POSS-I transients depend on assumed altitude?"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "pandas", "pyarrow", "astropy", "matplotlib"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-xdist>=3.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/umbra_scan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

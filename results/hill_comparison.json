@@ -1,0 +1,23 @@
+{
+  "published": {
+    "observed": 73.47,
+    "expected": 86.83,
+    "ratio": 0.8461
+  },
+  "published_p": 0.136,
+  "reproduced": {
+    "step": "+ his plate assignment = his analysis",
+    "plates": 6,
+    "observed": 73.41587243615423,
+    "expected": 86.64359063328847,
+    "ratio": 0.8473318326208408,
+    "ratio_without_XE415": 0.9838116671191537
+  },
+  "smoothing_cells": 1.5,
+  "p_his_matching": 0.14385,
+  "centre_offset_median_deg": 0.22267811454061512,
+  "centre_offset_max_deg": 1.4523543445487692,
+  "null_median": 0.9862685966552371,
+  "hosts": 626,
+  "replicas": 20000
+}

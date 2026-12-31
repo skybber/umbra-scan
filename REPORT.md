@@ -1,0 +1,113 @@
+# Do POSS-I transients avoid Earth's shadow at some altitude?
+
+**We found no significant deficit of transients in Earth's shadow at any altitude from 5,000 to 35,793 km.** The preregistered global
+p-value is 0.067, against a threshold of 0.01, and none of the four conditions for a "signal of interest" is met. The data are weak,
+however: the test reliably detects flashes only if they make up roughly half or more of all candidates. The 95% upper limits are 11-46%,
+depending on altitude, if all flashes share one altitude. Smaller flash populations are neither shown nor excluded: for them,
+**the data cannot decide**.
+
+## Background
+
+Villarroel and colleagues report a strong shadow deficit. Watters et al. [1] dispute it, and Villarroel et al. reply [2]. A modelling paper puts the
+characteristic altitude at about 20,000-25,000 km, or more broadly 20,000-35,000 km [3]. Hill [4] corrected the plate times and found a
+ratio of 0.85 at geosynchronous altitude, which chance matches about 1 time in 7. Davis [5] also found no plate-by-plate deficit, but
+reported the test as underpowered. We scanned altitude, with the plan fixed in advance (`PREREGISTRATION.md`, tag `prereg-v1`).
+
+## Method
+
+- **Data.** VASCO's v2.0.0 catalogue: 107,875 candidates on 635 plates, of which 105,911 lie in the central 6 x 6 degrees. Plate times are Hill's.
+- **Shadow.** For each point on a plate we computed the share of the exposure it spent in shadow, as seen from Palomar.
+- **Statistic.** On each of the 161 plates some shadow touches, the shadow-weighted count is compared with the count expected from that plate's own total.
+  Plates are combined in a weighted score that limits the influence of any one plate. No machine-learning (ML) score is used.
+- **Null.** In 100,000 replicas the real shadows were laid on plates the shadow never touches (474 of them), which preserves clustering. The
+  global p-value covers all 81 altitudes and is calibrated on signal-free data.
+
+The plain observed/expected ratio is only descriptive. As a test it gave false alarms in 23% of signal-free trials at a nominal 1%, so it was
+replaced, with approval, before unblinding (`docs/SENSITIVITY.md`).
+
+## Preregistered results
+
+![Altitude scan](figures/altitude_scan.png)
+
+| Condition for a signal | Result | Met? |
+|---|---|---|
+| Global p < 0.01, Hill's times | 0.067 | no |
+| p < 0.05 after removing any single plate | up to 0.103 (without XE303) | no |
+| Global p < 0.01, VASCO's times | 0.094 | no |
+| Stronger than all 23 false shadows | nominal 0.049; strongest false shadow 0.018 | no |
+
+| Altitude (km) | Touched plates | Observed | Expected | Ratio | Local p | 95% upper limit on flashes |
+|---|---|---|---|---|---|---|
+| 10,000 | 74 | 8,671.7 | 8,888.2 | 0.976 | 0.12 | 35% |
+| 20,000 | 33 | 2,086.7 | 2,144.2 | 0.973 | 0.49 | 24% |
+| 22,500 | 26 | 1,515.8 | 1,549.9 | 0.978 | 0.86 | 11% |
+| 25,000 | 24 | 1,099.9 | 1,096.3 | 1.003 | 0.68 | 22% |
+| 30,000 | 15 | 633.1 | 577.4 | 1.096 | 0.74 | 22% |
+| 35,793 | 9 | 335.7 | 341.7 | 0.982 | 0.30 | 41% |
+
+- **The suggested 20,000-25,000 km band shows nothing.** Local p-values there are 0.49 or higher.
+- **The strongest dips are elsewhere,** at 7,000 km (local p 0.0025) and 11,000 km (0.0046). With 81 altitudes tried, dips this deep are
+  not rare enough to count.
+- **The low limit at 22,500 km is partly luck:** a chance fluctuation toward more candidates pushed it below the 24% expected in advance.
+- **XE415** does not drive our result. Without it the global p is unchanged (0.067), and the ratio at 35,793 km moves from 0.98 to 1.03.
+- **Plate-time uncertainty** hardly matters: over 200 random draws the central 68% of global p-values is 0.055-0.081.
+- **ML scores (secondary).** Keeping only candidates scored 0.5 or higher gives global p = 0.19 with v2.0.0 scores and 0.20 with the older ones.
+
+## Comparison with Hill
+
+We reproduced Hill's headline with our own code, written from his definitions; his code was read but not run. We get 73.4 observed and 86.6
+expected, ratio **0.847**, against his 73.5, 86.8 and 0.846. Candidate counts agree exactly on all six plates. With his way of choosing comparison
+plates, chance gives so low a ratio 14% of the time, as he found.
+
+| Cumulative change, from our analysis to his (35,793 km) | Ratio | Without XE415 |
+|---|---|---|
+| Our analysis, 9 plates | 0.982 | 1.029 |
+| His selection of 6 plates | 0.962 | 1.048 |
+| His treatment of the Sun's disc | 0.961 | 1.047 |
+| His map of normal plate density | 0.952 | 1.057 |
+| Candidates weighted by ML score | 0.911 | 0.966 |
+| His plate centres | 0.847 | 0.984 |
+| His assignment of candidates to plates | 0.847 | 0.984 |
+
+Two choices account for most of the gap: **ML weights** and **plate centres**. Hill takes each centre from VASCO's random control points, while we use the archive header.
+They differ by a median 0.22 degrees, and by about 0.4 on XE415. This moves both the 6 x 6 degree field and the
+expected density. Without ML weights, his method gives 0.885. Both analyses reach the same verdict: no significant deficit.
+
+## Exploratory check (not preregistered)
+
+Because centres mattered, we repeated our whole analysis with the control-point centres. The global p falls to 0.013, again at 7,000 km;
+at 22,500 km the local p is 0.76. This still misses the 0.01 threshold and does not change the conclusion, but it shows that the
+result near 7,000 km depends on a detail we did not anticipate. The calibration table used was built with header centres. Header centres keep more
+candidates in the field (105,911 against 100,619), which suggests they fit the plates better, but does not prove it.
+
+## Limitations
+
+- **Low sensitivity.** The decision rule detects 50% flashes 79-90% of the time up to 22,500 km, but only 16% of the time at 35,793 km. At 30% flashes it
+  succeeds at most 1 time in 10. For flashes spread over 20,000-35,000 km it detects even 70% only 62% of the time.
+- **Limits apply to one altitude at a time** and not to a mix of altitudes. They assume flashes are independent of each other.
+- **Blinding was partial.** Hill's result and the suggested altitude band were known beforehand.
+- **Same plates.** All the studies here use the same survey, so they are not independent of each other.
+- **Plate defects** and sensitivity variations within a plate were not examined.
+- **Not checked:** the statement that v2.0.0 corrected the times of 592 plates needs an older file we did not use. One catalogue row on plate
+  XE340 has a right ascension of 10.36 instead of 310.36 degrees and falls outside the field.
+
+## What would settle it
+
+More analysis of this catalogue is unlikely to: only 4 plates are well placed for a geosynchronous test and 15 at 22,500 km. Useful steps are:
+
+1. **Go back to the scans** of XE415, its neighbours and similar plates, to see whether gaps follow the shadow's curved edge or also affect faint stars.
+2. **Detect sources again,** blind to the shadow and with artificial flashes added, to lower the share of false candidates. That share is
+   what limits sensitivity.
+3. **Use other plates** from before 1957 with many exposures near the antisolar point, which would give an independent test.
+
+## Sources and licences
+
+1. Watters et al., arXiv:2601.21946. 2. Villarroel et al., arXiv:2602.15171. 3. Villarroel et al., arXiv:2609.05105.
+4. Hill, Zenodo 10.5281/zenodo.23549537 and github.com/donalhill/poss-transients. 5. Davis, Zenodo record 24840753 (preprint, not refereed).
+Sources 1-3 and 5 were checked at the level of their abstracts or record descriptions; source 4 in its repository and page.
+
+Data: VASCO-ML catalogue (github.com/dca-doherty/VASCO-ML, MIT). Hill's plate-time tables (CC BY 4.0, credit Donal Hill). Palomar log from VizieR VI/25.
+Commits and checksums are in `data/MANIFEST.csv`.
+
+Numbers come from `results/summary.json`, `altitude_scan.csv`, `leave_one_out.csv`, `robustness.csv`, `injections.csv`,
+`hill_comparison.csv`, `hill_comparison.json`, `hill_per_plate.csv` and `exploratory_centres.json`.

@@ -114,3 +114,12 @@ def test_unblinding_needs_tag_and_clean_code(monkeypatch):
     monkeypatch.setattr(run, "git", lambda *a: "prereg-v1" if a[0] == "tag" else "changed")
     with pytest.raises(SystemExit):
         run.check_unblinding_allowed()
+
+
+def test_hill_headline_is_reproduced():
+    import json
+    r = json.loads((data.ROOT / "results" / "hill_comparison.json").read_text())
+    assert r["reproduced"]["observed"] == pytest.approx(73.47, abs=.5)
+    assert r["reproduced"]["expected"] == pytest.approx(86.83, abs=.5)
+    p = pd.read_csv(data.ROOT / "results" / "hill_per_plate.csv")
+    assert (p.n == p.hill_n).all() and len(p) == 6

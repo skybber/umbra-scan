@@ -1,0 +1,15 @@
+{
+  "label": "exploratory, not preregistered",
+  "touched_plates": 159,
+  "candidates_in_field_header_centres": 105911,
+  "candidates_in_field_control_centres": 100619,
+  "result": {
+    "global_p_nominal": 0.008109918900810992,
+    "global_p": 0.013498650134986502,
+    "best_altitude_km": 7000.0,
+    "ratio_22500": 0.9691046476364136,
+    "p_22500": 0.7553024469755303,
+    "ratio_35793": 0.9381834268569946,
+    "p_35793": 0.23977760222397776
+  }
+}

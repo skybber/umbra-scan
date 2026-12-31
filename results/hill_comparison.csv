@@ -1,0 +1,9 @@
+step,plates,observed,expected,ratio,ratio_without_XE415
+our analysis,9,335.75,341.74,0.98245,1.0292
++ his plate selection,6,210.63,218.9,0.96222,1.0484
++ his Sun-disc edge,6,210.38,218.84,0.96132,1.0469
++ his plate map (unweighted),6,210.38,220.88,0.95245,1.0575
++ his ML weights,6,78.627,86.27,0.91141,0.96563
++ his plate centres,6,73.416,86.693,0.84685,0.98407
++ his plate assignment = his analysis,6,73.416,86.644,0.84733,0.98381
+his analysis without ML weights,6,194.03,219.24,0.88499,1.0597

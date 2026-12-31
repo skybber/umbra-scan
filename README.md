@@ -4,8 +4,8 @@ An independent, blinded test of whether short flashes ("transients") on the POSS
 (1949-1957) are missing from Earth's shadow, for assumed altitudes from 5,000 to 35,793 km.
 The brief is in `PROMPT.md`.
 
-**Status:** Phases 0-2 are done. Real in-shadow counts stay sealed until the plan in `PREREGISTRATION.md` is approved.
-Controls and detection rates are in `docs/SENSITIVITY.md`.
+**Status:** Phases 0-4 are done. No significant deficit was found, and sensitivity is low: see `REPORT.md`.
+The plan is in `PREREGISTRATION.md` (tag `prereg-v1`). Controls and detection rates are in `docs/SENSITIVITY.md`.
 
 ## Install and run
 
@@ -18,7 +18,9 @@ uv run python -m umbra_scan.geometry_check    # plate counts against the brief
 export OPENBLAS_NUM_THREADS=1                 # the scripts use 12 processes
 uv run python -m umbra_scan.sensitivity calibration      # also: false_shadows, injections, limits
 uv run python -m umbra_scan.figures
-uv run python -m umbra_scan.run               # dry run on stand-in plates; --unblind only after approval
+uv run python -m umbra_scan.run --unblind     # full preregistered analysis (about 3 min); omit --unblind for a dry run
+uv run python -m umbra_scan.compare_hill      # reproduce Hill's ratio
+uv run python -m umbra_scan.exploratory       # post-unblinding check of plate centres
 uv run pytest -n 6                            # tests
 ```
 

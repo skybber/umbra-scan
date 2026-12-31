@@ -1,6 +1,6 @@
 # Stage A result: our own detection on six untouched plates
 
-**Stage A did not pass.** Finding brief flashes works well on four of six plates, but the resulting candidate lists are 5 to 79 times longer than
+**Stage A did not pass.** Finding brief flashes works well on four of six plates, but the resulting candidate lists are 7 to 79 times longer than
 VASCO's, and noisier. They would make the shadow test less sensitive, not more. Following the plan, stages B and C have not started.
 
 Exploratory. Only the six plates no tested shadow touches were used, and no shadow position was computed. The code reads one time-related value, the

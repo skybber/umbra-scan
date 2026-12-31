@@ -100,7 +100,7 @@ This is not fully independent: both sources draw partly on the same log, and the
 - *Some candidates are unusually sharp.* On XE415 27% are narrower than the narrowest tenth of comparable sources. Both a brief flash and an emulsion flaw could cause this.
 
 - *Our own detection did not give a cleaner list.* On six untouched plates it found 81-92% of artificial 17 mag point flashes on four plates and 29% and 76% on the two
-  crowded ones, but left 5 to 79 times more candidates than VASCO's list. It would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
+  crowded ones, but left 7 to 79 times more candidates than VASCO's list. It would lower sensitivity, so it was not applied to shadowed plates (`docs/STAGE_A.md`).
 
 These checks do not show whether the candidates are real.
 
